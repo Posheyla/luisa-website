@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
+import { projects } from "../data/projects";
 
 export default function Home() {
   const researchItems = [
@@ -91,6 +92,7 @@ export default function Home() {
               <a href="#about" className="hover:text-[#183b6b] transition border-b-2 border-blue-500 pb-1">About</a>
               <a href="#research" className="hover:text-[#183b6b] transition">Research</a>
               <a href="#projects" className="hover:text-[#183b6b] transition">Projects</a>
+              <a href="/blog" className="hover:text-[#183b6b] transition">Blog</a>
               <a href="/Luisa_Chavez_CV.pdf" target="_blank" className="hover:text-[#183b6b] transition">CV</a>
             </div>
 
@@ -256,111 +258,115 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── PROJECTS ── */}
-      <section id="projects" className="px-6 py-24 bg-white">
-        <div className="max-w-7xl mx-auto">
+      
+{/* ── PROJECTS ── */}
+<section
+  id="projects"
+  className="px-6 py-24 bg-white scroll-mt-20"
+>
+  <div className="max-w-7xl mx-auto">
 
-          <h2 className="text-4xl font-[family-name:var(--font-playfair)] text-[#183b6b] mb-14">
-            Featured Projects
-          </h2>
+    <h2 className="text-4xl md:text-5xl font-[family-name:var(--font-playfair)] text-[#183b6b] mb-2">
+      Featured Projects
+    </h2>
 
-          <div className="grid md:grid-cols-2 gap-8">
+    <div className="text-[#8aa4c7] text-2xl mb-12">
+      ~~
+    </div>
 
-            {/* PROJECT 1 */}
-            <div className="bg-[#f7fbff] border border-[#dbe7f5] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
-              <video autoPlay loop muted playsInline className="w-full h-56 md:h-64 object-cover">
-                <source src="/quadrotor.mp4" type="video/mp4" />
+    <div className="grid md:grid-cols-2 gap-8">
+
+      {projects.map((project) => (
+        <article
+          key={project.title}
+          className="
+            bg-[#f7fbff]
+            border border-[#dbe7f5]
+            rounded-3xl
+            overflow-hidden
+            shadow-sm
+            hover:shadow-xl
+            hover:-translate-y-1
+            transition
+            duration-300
+            flex flex-col
+          "
+        >
+
+          {/* PROJECT MEDIA */}
+          <div className="w-full h-56 md:h-64 bg-white overflow-hidden">
+
+            {project.mediaType === "video" ? (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="w-full h-full object-cover"
+              >
+                <source
+                  src={project.media}
+                  type="video/mp4"
+                />
               </video>
-              <div className="p-6 md:p-7">
-                <h3 className="text-xl md:text-2xl font-semibold text-[#183b6b] mb-4">
-                  Obstacle-Aware Quadrotor Navigation
-                </h3>
-                <p className="text-[#355070] leading-relaxed mb-6">
-                  Developed an obstacle-aware quadrotor navigation system integrating
-                  3D RRT* path planning with CLF-CBF-QP safety-critical control.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["MATLAB", "CoppeliaSim", "RRT*", "CLF-CBF-QP", "Control Systems"].map((tag) => (
-                    <span key={tag} className="bg-[#e5f1ff] text-[#355070] px-3 py-1 rounded-full text-sm">{tag}</span>
-                  ))}
-                </div>
-                <a href="https://github.com/Posheyla/quadrotor-rrt-clf-cbf-control" target="_blank" className="text-[#355070] font-medium hover:text-blue-900 transition">
-                  View project →
-                </a>
-              </div>
-            </div>
-
-            {/* PROJECT 2 */}
-            <div className="bg-[#f7fbff] border border-[#dbe7f5] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
-              <video autoPlay loop muted playsInline className="w-full h-56 md:h-64 object-cover">
-                <source src="/delta.mp4" type="video/mp4" />
-              </video>
-              <div className="p-6 md:p-7">
-                <h3 className="text-xl md:text-2xl font-semibold text-[#183b6b] mb-4">
-                  AI-Based Recycling Sorting System
-                </h3>
-                <p className="text-[#355070] leading-relaxed mb-6">
-                  Designed an automated recycling sorting system using an ABB IRB360
-                  delta robot integrated with computer vision and real-time material classification.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Python", "CNN", "Computer Vision", "CoppeliaSim", "ABB IRB360"].map((tag) => (
-                    <span key={tag} className="bg-[#e5f1ff] text-[#355070] px-3 py-1 rounded-full text-sm">{tag}</span>
-                  ))}
-                </div>
-                <a href="https://github.com/Posheyla/waste-sorting-system-ROS-Coppelia" target="_blank" className="text-[#355070] font-medium hover:text-blue-900 transition">
-                  View project →
-                </a>
-              </div>
-            </div>
-
-            {/* PROJECT 3 */}
-            <div className="bg-[#f7fbff] border border-[#dbe7f5] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
-              <img src="/wearable.png" alt="SenseAhead Smart Shirt Poster" className="w-full h-56 md:h-64 object-contain bg-white"/>
-              <div className="p-6 md:p-7">
-                <h3 className="text-xl md:text-2xl font-semibold text-[#183b6b] mb-4">
-                  SenseAhead Smart Shirt
-                </h3>
-                <p className="text-[#355070] leading-relaxed mb-6">
-                  Developed a wearable health monitoring system integrating ECG,
-                  SpO2, temperature, and IMU sensors with real-time visualization and motion segmentation.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Arduino", "Sensors", "Wearables", "Signal Processing", "IoT"].map((tag) => (
-                    <span key={tag} className="bg-[#e5f1ff] text-[#355070] px-3 py-1 rounded-full text-sm">{tag}</span>
-                  ))}
-                </div>
-                <a href="https://github.com/Posheyla/SenseAhead--Smart-T-shirt-for-Vital-Sign-Monitoring" target="_blank" className="text-[#355070] font-medium hover:text-blue-900 transition">
-                  View project →
-                </a>
-              </div>
-            </div>
-
-            {/* PROJECT 4 */}
-            <div className="bg-[#f7fbff] border border-[#dbe7f5] rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition duration-300">
-              <img src="/quantum.png" alt="Quantum Computing Project" className="w-full h-56 md:h-64 object-cover"/>
-              <div className="p-6 md:p-7">
-                <h3 className="text-xl md:text-2xl font-semibold text-[#183b6b] mb-4">
-                  Generalized Quantum Signal Processing
-                </h3>
-                <p className="text-[#355070] leading-relaxed mb-6">
-                  Implemented Generalized Quantum Signal Processing (GQSP) for
-                  Hamiltonian simulation and analyzed approximation accuracy and complexity scaling.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Python", "Qiskit", "Quantum Computing", "Optimization"].map((tag) => (
-                    <span key={tag} className="bg-[#e5f1ff] text-[#355070] px-3 py-1 rounded-full text-sm">{tag}</span>
-                  ))}
-                </div>
-                <a href="https://github.com/Posheyla/generalized-qsp-hamiltonian-simulation/tree/main" target="_blank" className="text-[#355070] font-medium hover:text-blue-900 transition">
-                  View project →
-                </a>
-              </div>
-            </div>
+            ) : (
+              <img
+                src={project.media}
+                alt={project.title}
+                loading="lazy"
+                className={`w-full h-full ${
+                  project.objectFit === "contain"
+                    ? "object-contain"
+                    : "object-cover"
+                }`}
+              />
+            )}
 
           </div>
-        </div>
-      </section>
+
+          {/* PROJECT INFORMATION */}
+          <div className="p-6 md:p-7 flex flex-col flex-1">
+
+            <h3 className="text-xl md:text-2xl font-semibold text-[#183b6b] mb-4">
+              {project.title}
+            </h3>
+
+            <p className="text-[#355070] leading-relaxed mb-6">
+              {project.description}
+            </p>
+
+            {/* TECHNOLOGIES */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="bg-[#e5f1ff] text-[#355070] px-3 py-1 rounded-full text-sm"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* GITHUB LINK */}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-auto text-[#355070] font-medium hover:text-blue-900 transition"
+            >
+              View project →
+            </a>
+
+          </div>
+
+        </article>
+      ))}
+
+    </div>
+  </div>
+</section>
+
 
       {/* ── FOOTER ── */}
       <footer
